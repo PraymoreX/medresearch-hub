@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover medical research articles and clinical trials with MedResearch Hub.">
+  <meta name="theme-color" content="#12304A">
+  <title>MedResearch Hub | Discover Medical Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✚</span>
+      <span>MedResearch <strong>Hub</strong></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#search" class="nav-link">Explore Research</a>
+      <a href="favorites.html" class="nav-link">Favorites</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR GATEWAY TO MEDICAL KNOWLEDGE</span>
+        <h1>Discover Research.<br><span>Advance Knowledge.</span></h1>
+        <p>
+          Explore medical research articles and clinical trials
+          from trusted scientific databases, all in one place.
+        </p>
+        <a href="#search" class="primary-button">Explore Research <span>→</span></a>
+      </div>
+
+      <div class="hero-decoration" aria-hidden="true">
+        <div class="medical-symbol">✚</div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="search-section" id="search">
+      <div class="section-heading">
+        <span class="eyebrow">RESEARCH DISCOVERY</span>
+        <h2>What are you researching?</h2>
+        <p>Search scientific publications and clinical trials.</p>
+      </div>
+
+      <form id="search-form" class="search-form">
+        <label for="search-input" class="sr-only">Enter a medical topic</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Try diabetes, malaria, cancer..."
+          required
+        >
+        <button type="submit" id="search-button">Search</button>
+      </form>
+
+      <div class="search-options">
+        <span>Search in:</span>
+        <label><input type="radio" name="source" value="articles" checked> Research Articles</label>
+        <label><input type="radio" name="source" value="trials"> Clinical Trials</label>
+      </div>
+
+      <div class="popular-topics">
+        <span>Popular topics:</span>
+        <button class="topic-button" data-topic="Diabetes">Diabetes</button>
+        <button class="topic-button" data-topic="Malaria">Malaria</button>
+        <button class="topic-button" data-topic="Cancer">Cancer</button>
+        <button class="topic-button" data-topic="Heart disease">Heart Disease</button>
+      </div>
+    </section>
+
+    <section class="results-section" id="results-section" hidden>
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">SEARCH DISCOVERY</span>
+          <h2 id="results-title">Search Results</h2>
+          <p id="results-count"></p>
+        </div>
+        <button id="clear-results" class="secondary-button">Clear results</button>
+      </div>
+
+      <div id="results-container" class="results-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE WITH CONFIDENCE</span>
+        <h2>Research made accessible</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-icon">⌕</span>
+          <h3>Discover Articles</h3>
+          <p>Explore scientific publications from the PubMed database.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">⚕</span>
+          <h3>Explore Clinical Trials</h3>
+          <p>Find clinical studies and examine their research status.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">♡</span>
+          <h3>Save Your Research</h3>
+          <p>Keep useful research accessible through your favorites.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="logo footer-logo">✚ MedResearch Hub</a>
+    <p>Making medical research easier to discover.</p>
+    <p class="copyright">© 2026 MedResearch Hub. Research data provided by NCBI and ClinicalTrials.gov.</p>
+  </footer>
+</body>
+</html>
