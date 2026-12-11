@@ -1,0 +1,27 @@
+{
+  "name": "medresearch-hub",
+  "version": "1.0.0",
+  "description": "Medical research and clinical trial discovery web application",
+  "main": "index.js",
+  "scripts": {
+  "lint": "eslint .",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PraymoreX/medresearch-hub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/PraymoreX/medresearch-hub/issues"
+  },
+  "homepage": "https://github.com/PraymoreX/medresearch-hub#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}

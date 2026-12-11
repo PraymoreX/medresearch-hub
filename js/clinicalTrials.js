@@ -14,3 +14,13 @@ export async function searchClinicalTrials(query) {
 
   return data.studies || [];
 }
+
+
+export async function getClinicalTrialDetails(id) {
+  const url = new URL(
+    `https://clinicaltrials.gov/api/v2/studies/${encodeURIComponent(id)}`
+  );
+
+  return await fetchJSON(url);
+}
+

@@ -52,3 +52,7 @@ export function saveRecentSearch(query) {
     JSON.stringify(searches.slice(0, 8))
   );
 }
+
+export function clearRecentSearches() {
+  localStorage.removeItem("medresearch-recent");
+}

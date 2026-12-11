@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your saved medical research articles and clinical trials.">
+    <title>My Favorites | MedResearch Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script type="module" src="js/favorites.js"></script>
+    <script type="module" src="js/navigation.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            MedResearch Hub
+        </a>
+
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="desktop-nav main-nav">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="favorites.html" class="nav-link active" aria-current="page">
+                My Favorites
+            </a>
+        </nav>
+    </header>
+
+    <main class="favorites-page">
+        <section class="page-heading">
+            <h1>My Saved Research</h1>
+            <p>Keep track of the articles and clinical trials that interest you.</p>
+        </section>
+
+        <section class="favorites-results">
+            <div class="favorites-results-heading">
+                <h2>Saved Items</h2>
+                <span id="favorites-count">0 saved items</span>
+            </div>
+
+            <div id="favorites-container" class="results-grid">
+                <p>Loading your saved research...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 MedResearch Hub. Built for medical research discovery.</p>
+    </footer>
+</body>
+</html>

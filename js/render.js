@@ -47,7 +47,11 @@ export function renderResults(items, type) {
 
     card.innerHTML = `
       <div class="result-meta">${article ? "RESEARCH ARTICLE" : "CLINICAL TRIAL"}</div>
-      <h3>${escapeHTML(title || "Untitled record")}</h3>
+      <h3>
+            <a href="details.html?id=${encodeURIComponent(id)}&type=${article ? "articles" : "trials"}">
+            ${escapeHTML(title || "Untitled record")}
+            </a>
+      </h3>
       <p>${escapeHTML(authors)}</p>
       <p>${escapeHTML(description)}</p>
       <div class="card-actions">

@@ -2,7 +2,11 @@
 import { searchPubMed } from "./pubmed.js";
 import { searchClinicalTrials } from "./clinicalTrials.js";
 import { renderResults, showMessage } from "./render.js";
-import { saveRecentSearch } from "./storage.js";
+import {
+  saveRecentSearch,
+  getRecentSearches,
+  clearRecentSearches
+} from "./storage.js";
 
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#search-input");
@@ -10,8 +14,41 @@ const resultsSection = document.querySelector("#results-section");
 const resultsTitle = document.querySelector("#results-title");
 const searchButton = document.querySelector("#search-button");
 
+const recentSection = document.querySelector("#recent-searches-section");
+const recentList = document.querySelector("#recent-searches-list");
+const clearHistoryButton = document.querySelector("#clear-history");
+
+function displayRecentSearches() {
+  const searches = getRecentSearches();
+
+  recentList.replaceChildren();
+  recentSection.hidden = searches.length === 0;
+
+  searches.forEach(query => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "recent-search-item";
+    button.textContent = query;
+
+    button.addEventListener("click", () => {
+      input.value = query;
+
+      const type = document.querySelector(
+        'input[name="source"]:checked'
+      ).value;
+
+      performSearch(query, type);
+    });
+
+    recentList.append(button);
+  });
+}
+
 export async function performSearch(query, type) {
-  if (!query.trim()) return;
+  query = query.trim();
+
+  if (!query) return;
 
   resultsSection.hidden = false;
   resultsSection.scrollIntoView({ behavior: "smooth" });
@@ -30,13 +67,18 @@ export async function performSearch(query, type) {
       : await searchClinicalTrials(query);
 
     renderResults(results, type);
+
     saveRecentSearch(query);
+    displayRecentSearches();
+
   } catch (error) {
     console.error(error);
+
     showMessage(
       "We couldn't retrieve the results. Please try again.",
       "error-message"
     );
+
   } finally {
     searchButton.disabled = false;
     searchButton.textContent = "Search";
@@ -70,3 +112,10 @@ document.querySelector("#clear-results").addEventListener("click", () => {
   document.querySelector("#results-container").replaceChildren();
   input.focus();
 });
+
+clearHistoryButton.addEventListener("click", () => {
+  clearRecentSearches();
+  displayRecentSearches();
+});
+
+displayRecentSearches();
